@@ -1,0 +1,47 @@
+{
+  "$comment": "示例分类方案 / Example classification plan. 复制为 plan.json 后按需修改 / copy to plan.json and edit. 名称必须与 `node src/cli.mjs apps` 的输出一致，或用 { \"appId\": \"...\" } 精确指定。/ Names must match `node src/cli.mjs apps` output, or use { \"appId\": \"...\" }.",
+  "standalone": [
+    "文件资源管理器",
+    "设置",
+    "记事本",
+    "计算器",
+    "Microsoft Store"
+  ],
+  "groups": [
+    {
+      "name": "浏览器",
+      "items": ["Google Chrome", "Microsoft Edge"]
+    },
+    {
+      "name": "办公创作",
+      "items": ["LibreOffice"]
+    },
+    {
+      "name": "影音媒体",
+      "items": ["VLC media player", "媒体播放器"]
+    },
+    {
+      "name": "开发工具",
+      "items": [
+        "Windows Terminal",
+        "命令提示符",
+        "Node.js",
+        { "appId": "Microsoft.WindowsTerminal_8wekyb3d8bbwe!App" }
+      ]
+    },
+    {
+      "name": "实用工具",
+      "items": ["7-Zip File Manager", "截图工具"]
+    }
+  ],
+  "exclude": [
+    "^Uninstall",
+    "^卸载",
+    "^Install Additional Tools",
+    "官网$",
+    "^Website$",
+    "^Readme$",
+    "^License$"
+  ],
+  "keepUnlisted": true
+}

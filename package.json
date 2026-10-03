@@ -1,0 +1,40 @@
+{
+  "name": "startmenu-pinned-organizer",
+  "version": "1.0.0",
+  "description": "Classify the pinned area of the Windows 11 Start menu into folders by editing start2.bin safely. / 给 Windows 11 开始菜单「已固定」区域分类整理。",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "sm": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/start2-core.mjs"
+  },
+  "files": [
+    "src",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sm": "node src/cli.mjs",
+    "dump": "node src/cli.mjs dump",
+    "test": "node test/selftest.mjs"
+  },
+  "keywords": [
+    "windows11",
+    "start-menu",
+    "start2.bin",
+    "pinned",
+    "organizer",
+    "skill",
+    "开始菜单",
+    "分类整理"
+  ],
+  "os": [
+    "win32"
+  ]
+}

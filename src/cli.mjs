@@ -83,12 +83,21 @@ function backupStart2(src, backupDir = DEFAULT_BACKUP_DIR, label = '') {
 }
 
 /** Load apps + name map, tolerating an empty inventory. */
-function loadInventory() {
+function loadInventory(inventory) {
   let apps = [];
-  try {
-    apps = listStartApps();
-  } catch (e) {
-    warn(`警告 / Warning: 无法获取应用清单 (Get-StartApps 失败): ${e.message}`);
+  if (inventory){
+    try{
+      const inventoryData = readJson(inventory);
+      apps = Array.isArray(inventoryData) ? inventoryData : [inventoryData];
+    } catch (e) {
+      warn(`警告 / Warning: 无法读取应用清单 (${inventory} 失败): ${e.message}`);
+    }
+  } else {
+    try {
+      apps = listStartApps();
+    } catch (e) {
+      warn(`警告 / Warning: 无法获取应用清单 (Get-StartApps 失败): ${e.message}`);
+    }
   }
   return { apps, nameMap: buildNameMap(apps) };
 }
@@ -98,7 +107,7 @@ function loadInventory() {
 function cmdDump(flags) {
   const file = flags.file || defaultStart2Path();
   const { json, buf } = readLayout(file);
-  const { nameMap } = loadInventory();
+  const { nameMap } = loadInventory(flags.inventory);
   const flat = flattenPinned(json.pinnedList);
   say(`start2.bin: ${file}`);
   say(`大小 / size: ${buf.length} bytes    修改时间 / mtime: ${fs.statSync(file).mtime.toISOString()}`);
@@ -109,7 +118,7 @@ function cmdDump(flags) {
 }
 
 function cmdApps(flags) {
-  const { apps } = loadInventory();
+  const { apps } = loadInventory(flags.inventory);
   if (flags.json) {
     say(JSON.stringify(apps, null, 2));
     return;
@@ -132,7 +141,7 @@ function prepare(flags) {
   const file = flags.file || defaultStart2Path();
   if (!fs.existsSync(file)) throw new Error(`找不到 start2.bin / not found: ${file}`);
   const { magic, headerConst, json: current } = readLayout(file);
-  const { apps, nameMap } = loadInventory();
+  const { apps, nameMap } = loadInventory(flags.inventory) ;
   const { pinnedList, report } = buildPinnedList(plan, apps, current);
   const next = { ...current, pinnedList };
   return { plan, file, magic, headerConst, current, next, report, nameMap };
@@ -260,7 +269,7 @@ async function cmdUnpin(flags) {
   if (!targets.length) throw new Error('用法 / usage: unpin <name|appid>... [--yes]');
   const file = flags.file || defaultStart2Path();
   const { magic, headerConst, json: current } = readLayout(file);
-  const { nameMap } = loadInventory();
+  const { nameMap } = loadInventory(flags.inventory);
 
   const wanted = new Set(targets.map((t) => t.toLowerCase()));
   const keep = [];

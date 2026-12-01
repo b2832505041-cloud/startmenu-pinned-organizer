@@ -83,7 +83,7 @@ function backupStart2(src, backupDir = DEFAULT_BACKUP_DIR, label = '') {
 }
 
 /** Load apps + name map, tolerating an empty inventory. */
-function loadInventory() {
+function loadInventory(inventory) {
   let apps = [];
   if (inventory){
     try{

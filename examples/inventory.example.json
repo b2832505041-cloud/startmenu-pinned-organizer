@@ -1,0 +1,18 @@
+[
+    {
+        "Name": "Chrome",
+        "AppID": "Chrome"
+    },
+    {
+        "Name": "Edge",
+        "AppID": "MSEdge"
+    },
+    {
+        "Name": "Notepad",
+        "AppID": "Microsoft.WindowsNotepad_8wekyb3d8bbwe!App"
+    },
+    {
+        "Name": "Uninstall Tool",
+        "AppID": "C:\\Tools\\uninst.exe"
+    }
+]

@@ -118,9 +118,9 @@ node src\cli.mjs restore .\backup\start2-<时间戳>.bin --yes
 | 命令 Command | 作用 Purpose | 会改系统？ Mutates? |
 |---|---|---|
 | `dump` | 解密并打印当前固定区布局 / print the current pinned layout | 否 No |
-| `apps` | 列出全部可启动应用 / list every launchable app | 否 No |
-| `plan -c plan.json` | 预览分类结果 / preview the classification | 否 No |
-| `apply -c plan.json [--yes]` | 备份 + 写入 + 重启开始菜单宿主 / backup, write, restart host | 需 `--yes` |
+| `apps [--inventory]` | 列出全部可启动应用 / list every launchable app | 否 No |
+| `plan -c plan.json [--inventory]` | 预览分类结果 / preview the classification | 否 No |
+| `apply -c plan.json [--inventory] [--yes]` | 备份 + 写入 + 重启开始菜单宿主 / backup, write, restart host | 需 `--yes` |
 | `backup [--out DIR]` | 快照 `start2.bin` / snapshot `start2.bin` | 否 No |
 | `restore <file> [--yes]` | 回滚到快照 / roll back to a snapshot | 需 `--yes` |
 | `unpin <name>... [--yes]` | 取消固定（不卸载）/ unpin without uninstalling | 需 `--yes` |

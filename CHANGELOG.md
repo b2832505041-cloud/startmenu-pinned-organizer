@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### 新增 / Added
+
+- `src/cli.mjs` 中的 `--inventory` 子命令：根据 `json` 文件构建应用清单信息。 由 [@tim0901] 提供。
+- `src/cli.mjs` subcommand `--inventory` to build app inventory information from `json` file. By [@tim0901]
+
+- `examples/inventory.example.json`：用于 `--inventory` 的示例文件。由 [@tim0901] 提供。
+- `examples/inventory.example.json` example file for `--inventory`. By [@tim0901]
+
 ## [1.0.0] - 2026-10-03
 
 ### 新增 / Added
